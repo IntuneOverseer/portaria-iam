@@ -21,6 +21,7 @@ button.pri{background:var(--ac);border-color:var(--ac);color:var(--on);font-weig
 input,select,textarea{border:1px solid var(--ln);border-radius:9px;padding:8px 10px;max-width:100%;background:var(--card)}
 h1{font-size:22px;margin:0 0 2px;letter-spacing:.2px}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:0 0 8px;color:var(--mu)}
 p.sub,.mu{color:var(--mu)}p.sub{margin:0 0 16px}small{color:var(--mu)}
+button.pri small{color:inherit}
 .app{display:flex;min-height:100vh}
 nav{width:232px;flex:none;background:var(--side);border-right:1px solid var(--ln);padding:14px 9px;position:sticky;top:0;height:100vh;overflow:auto}
 .brand{display:flex;gap:9px;align-items:center;padding:0 9px 6px;font-weight:700;font-size:17px;color:var(--ac)}.brand span{color:var(--tx)}
@@ -1341,7 +1342,7 @@ for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>{if(!
 document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('[data-lang]')?.dataset.lang;if(!l||l===LANG)return;
  LANG=l;try{localStorage.setItem('portaria-lang',l)}catch(x){}document.documentElement.lang=l==='en'?'en':'pt-BR';sayAt=0;render()});
 'use strict';
-const VERSION='0.10.0', KEY='portaria-v8';
+const VERSION='0.10.1', KEY='portaria-v8';
 const assinatura=()=>`v${VERSION} · ${tr('Desenvolvido por','Developed by')} William Santos (KaLeK)`;
 const P={userx:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M16 8l5 5 M21 8l-5 5',report:'M6 3h9l4 4v14H6z M15 3v4h4 M9 17v-4 M12.5 17v-7 M16 17v-2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',home:'M3 11l9-8 9 8 M5 10v10h14V10',headset:'M4 14v-2a8 8 0 0116 0v2 M4 14h3v5H5a1 1 0 01-1-1z M20 14h-3v5h2a1 1 0 001-1z M17 19c0 1.5-2 2-4 2',
 users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7z M2.5 20a6.5 6.5 0 0113 0 M16 4.5a3.5 3.5 0 010 7 M18 14a6 6 0 013.5 6',alert:'M12 3l10 18H2z M12 10v5 M12 18h.01',inbox:'M4 4h16v16H4z M4 14h4l2 3h4l2-3h4',userplus:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M19 8v6 M16 11h6',

@@ -3,4 +3,4 @@ const font = (name, f) => `@font-face{font-family:'${name}';src:url(data:font/wo
 const read = f => fs.readFileSync(f, 'utf8');
 fs.mkdirSync('dist', { recursive: true });
 const html = read('src/app.html').replace('</style>', () => font('GroteskV','space-grotesk') + font('InterV','inter') + font('FraunV','fraunces') + read('src/fx.css') + '</style>').replace('/*ENGINE*/', () => read('src/engine.js')).replace('/*KC*/', () => read('src/kc.js')).replace('/*UI*/', () => read('src/scene.js') + read('src/sobre.js') + read('src/en.js') + read('src/juice.js') + read('src/guide.js') + read('src/ui.js') + read('src/locks.js') + read('src/kc-ui.js') + read('src/rel.js'));
-fs.writeFileSync('dist/portaria-iam-v0.10.0.html', html.replace('/*FACE*/', () => 'data:image/jpeg;base64,' + fs.readFileSync(__dirname + '/src/img/analista.jpg').toString('base64')));
+fs.writeFileSync('dist/portaria-iam-v0.10.1.html', html.replace('/*FACE*/', () => 'data:image/jpeg;base64,' + fs.readFileSync(__dirname + '/src/img/analista.jpg').toString('base64')));
