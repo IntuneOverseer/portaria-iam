@@ -25,7 +25,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let film={c:0,s:calm?5:0,paused:calm,slide:0,tick:0};
 
 function landing(profiles,dotsBar){return `<div class="landing"><canvas id="net" aria-hidden="true"></canvas>
- <header><div class="logo">${ico('shield')}<span>Portaria IAM</span></div><div class="tools">${langBar()}${dotsBar}</div></header>
+ <header><div class="logo">${ico('shield')}<span>Portaria IAM</span></div><div class="tools"><button type="button" class="vermapa" data-mapa aria-haspopup="dialog">${ico('flow')}${tr('Como funciona','How it works')}</button>${langBar()}${dotsBar}</div></header>
  <div class="lgrid"><section class="hero-col" aria-label="${tr('Apresentação','Overview')}">
   <div class="slides">${(LANG==='en'?SLIDES_EN:SLIDES).map(([k,a,b,c],i)=>`<div class="slide ${i===film.slide?'on':''}" ${i===film.slide?'':'aria-hidden="true"'}><p class="kicker">${k}</p><h1>${a}<br><em>${b}</em><br>${c}</h1></div>`).join('')}</div>
   <p class="slogan">${tr('Tudo em um único lugar: identidade, acesso e licenças, em um simulador no estilo Keycloak.','Everything in one place: identity, access and licences, in a Keycloak-style simulator.')}</p>

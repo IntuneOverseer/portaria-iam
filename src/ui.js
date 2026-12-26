@@ -1,7 +1,7 @@
 'use strict';
-const VERSION='0.10.1', KEY='portaria-v8';
+const VERSION='0.11.0', KEY='portaria-v8';
 const assinatura=()=>`v${VERSION} · ${tr('Desenvolvido por','Developed by')} William Santos (KaLeK)`;
-const P={userx:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M16 8l5 5 M21 8l-5 5',report:'M6 3h9l4 4v14H6z M15 3v4h4 M9 17v-4 M12.5 17v-7 M16 17v-2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',home:'M3 11l9-8 9 8 M5 10v10h14V10',headset:'M4 14v-2a8 8 0 0116 0v2 M4 14h3v5H5a1 1 0 01-1-1z M20 14h-3v5h2a1 1 0 001-1z M17 19c0 1.5-2 2-4 2',
+const P={flow:'M3 3h6v6H3z M15 15h6v6h-6z M9 6h9v9 M6 9v9h9',userx:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M16 8l5 5 M21 8l-5 5',report:'M6 3h9l4 4v14H6z M15 3v4h4 M9 17v-4 M12.5 17v-7 M16 17v-2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',home:'M3 11l9-8 9 8 M5 10v10h14V10',headset:'M4 14v-2a8 8 0 0116 0v2 M4 14h3v5H5a1 1 0 01-1-1z M20 14h-3v5h2a1 1 0 001-1z M17 19c0 1.5-2 2-4 2',
 users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7z M2.5 20a6.5 6.5 0 0113 0 M16 4.5a3.5 3.5 0 010 7 M18 14a6 6 0 013.5 6',alert:'M12 3l10 18H2z M12 10v5 M12 18h.01',inbox:'M4 4h16v16H4z M4 14h4l2 3h4l2-3h4',userplus:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M19 8v6 M16 11h6',
 sync:'M20 7a8 8 0 00-14-1L4 9 M4 4v5h5 M4 17a8 8 0 0014 1l2-3 M20 20v-5h-5',key:'M14 10a5 5 0 10-4.6 3L3 19.5V21h4v-2h2v-2h2l1.5-1.5 M16 7h.01',grid:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',list:'M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01',
 help:'M12 21a9 9 0 100-18 9 9 0 000 18z M9.5 9.5a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4 M12 17h.01',out:'M15 4h4v16h-4 M10 8l-4 4 4 4 M6 12h10',check:'M5 12l5 5 9-10',x:'M6 6l12 12 M18 6L6 18',down:'M12 4v11 M7 11l5 5 5-5 M5 20h14',copy:'M9 9h11v11H9z M5 15H4V4h11v1'};
@@ -15,7 +15,7 @@ const USERS=[
  {email:'iam@hospitalexemplo.example',name:'Igor IAM',role:'iam',title:'Analista de IAM',desc:'Ciclo de vida, sincronização e licenças',icon:'key'},
  {email:'gestor@hospitalexemplo.example',name:'Gisele Gestora',role:'aprovador',area:'Enfermagem',title:'Aprovadora da Enfermagem',desc:'Aprova pedidos da própria área',icon:'check'},
  {email:'auditoria@hospitalexemplo.example',name:'Otávio Auditor',role:'auditor',title:'Auditor',desc:'Somente leitura e exportação',icon:'list'}];
-const MENU=[['Geral',[['visao','home','Visão geral'],['atendimento','headset','Atendimento',a=>a.role!=='aprovador']]],
+const MENU=[['Geral',[['visao','home','Visão geral'],['estrutura','flow','Como funciona'],['atendimento','headset','Atendimento',a=>a.role!=='aprovador']]],
  ['Identidades',[['pessoas','users','Pessoas'],['atencao','alert','Pontos de atenção'],['admissao','userplus','Nova admissão (RH)',a=>IAM.can(a,'rh')],['desligamento','userx','Desligamento (RH)',a=>IAM.can(a,'rh')],['sync','sync','Sincronizar',a=>IAM.can(a,'sync')]]],
  ['Acessos',[['solicitacoes','inbox','Solicitações'],['licencas','key','Licenças'],['perfis','grid','Perfis (RBAC)']]],
  ['Governança',[['relatorios','report','Relatórios',a=>a.role!=='n1'],['auditoria','list','Auditoria',a=>a.role!=='n1'&&a.role!=='aprovador'],['ajuda','help','Sobre o sistema']]]];
@@ -113,6 +113,7 @@ function ficha(){
 
 const VIEWS={
 desligamento(){return dlView()},
+estrutura(){return head('Como funciona','A estrutura do sistema e os três caminhos: admissão, afastamento e desligamento.')+`<div class="card">${mapaBox()}</div>`},
 relatorios(){return relView()},
 visao(){const ids=Object.values(st.identities),n=s=>ids.filter(i=>i.status===s).length,att=IAM.attention(st),plan=IAM.planSync(st),by={};att.forEach(a=>by[a.kind]=(by[a.kind]||0)+1);
  return head('Visão geral',`Hospital Exemplo (fictício) · dia simulado ${st.day}`)+`<div class="cards big">${[['Ativos',n('ativo')],['Afastados',n('afastado')],['Desligados',n('desligado')],['Sessões abertas',ids.reduce((a,i)=>a+i.sessions,0)],['Ações a sincronizar',plan.actions.length],['Pedidos pendentes',st.requests.filter(r=>r.status==='pendente').length]].map(c=>`<div class="card">${c[0]}<strong class="n">${c[1]}</strong></div>`).join('')}</div>

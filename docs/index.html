@@ -267,6 +267,28 @@ dd.dn{overflow-wrap:anywhere;font-size:.9em}
 .assina{font-size:.72rem;opacity:.6;margin:8px 0 0;line-height:1.4}
 nav .assina{padding:0 10px}
 @media(max-width:760px){nav .assina{display:none}}
+
+/* Diagrama da estrutura */
+.vermapa{border:0;border-radius:99px;background:var(--lac);color:#fff;font-weight:700;padding:9px 16px}[data-theme=brasa] .vermapa{color:#160800}
+#mapad{width:min(1040px,calc(100vw - 20px));max-height:92vh;overflow:auto;border:1px solid var(--ln);border-radius:20px;background:var(--card);color:var(--tx);padding:18px}
+#mapad::backdrop{background:rgba(10,8,6,.66)}
+.mtopo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.mtopo h2{margin:0;font-size:24px}
+.mflows,.mctl{display:flex;flex-wrap:wrap;gap:8px}.mflows button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+.mpasso{border-left:4px solid var(--ac);padding:6px 14px;margin:14px 0 10px;min-height:76px}.mpasso b{color:var(--ac);font-size:13px}.mpasso p{margin:4px 0 0;font-size:17px}
+.mgrid{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;align-items:stretch;margin:16px 0 10px}
+.mside{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:0 auto 14px}
+.mn{flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:14px 6px;border:2px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx);font-weight:600;font-size:14px;text-align:center;line-height:1.25;transition:border-color .25s,background-color .25s,transform .25s}
+.mn svg{width:28px;height:28px;color:var(--ac)}.mside .mn{border-style:dashed}
+.mn.on{border-color:var(--ac);border-style:solid;background:color-mix(in srgb,var(--ac) 18%,var(--card));transform:translateY(-3px)}
+.mn[aria-pressed=true]{outline:3px solid var(--ac);outline-offset:2px}
+.ms{align-self:center;height:3px;background:var(--ln);position:relative;margin:0 2px}.ms::after{content:'';position:absolute;right:-1px;top:-4px;border:solid transparent;border-width:5px 0 5px 7px;border-left-color:var(--ln)}
+.ms.on{background:var(--ac)}.ms.on::after{border-left-color:var(--ac)}
+.mdet{border:1px solid var(--ln);border-radius:14px;padding:12px 16px;min-height:118px}.mdet h3{margin:0 0 6px;color:var(--tx);font-size:16px}.mdet p{margin:0 0 6px}
+.mnota{color:var(--mu);font-size:13px;margin:10px 0 0}
+@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr);justify-items:stretch}.mgrid .mn{flex-direction:row;justify-content:flex-start;padding:11px 14px}
+.ms{width:3px;height:18px;justify-self:center;margin:2px 0}.ms::after{right:-4px;top:auto;bottom:-1px;border-width:7px 5px 0 5px;border-color:var(--ln) transparent transparent}.ms.on::after{border-color:var(--ac) transparent transparent}
+.mside{grid-template-columns:minmax(0,1fr)}.mside .mn{flex-direction:row;justify-content:flex-start;padding:11px 14px}.mpasso{min-height:110px}}
+@media(prefers-reduced-motion:reduce){.mn{transition:none}}
 </style>
 </head>
 <body>
@@ -909,7 +931,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let film={c:0,s:calm?5:0,paused:calm,slide:0,tick:0};
 
 function landing(profiles,dotsBar){return `<div class="landing"><canvas id="net" aria-hidden="true"></canvas>
- <header><div class="logo">${ico('shield')}<span>Portaria IAM</span></div><div class="tools">${langBar()}${dotsBar}</div></header>
+ <header><div class="logo">${ico('shield')}<span>Portaria IAM</span></div><div class="tools"><button type="button" class="vermapa" data-mapa aria-haspopup="dialog">${ico('flow')}${tr('Como funciona','How it works')}</button>${langBar()}${dotsBar}</div></header>
  <div class="lgrid"><section class="hero-col" aria-label="${tr('Apresentação','Overview')}">
   <div class="slides">${(LANG==='en'?SLIDES_EN:SLIDES).map(([k,a,b,c],i)=>`<div class="slide ${i===film.slide?'on':''}" ${i===film.slide?'':'aria-hidden="true"'}><p class="kicker">${k}</p><h1>${a}<br><em>${b}</em><br>${c}</h1></div>`).join('')}</div>
   <p class="slogan">${tr('Tudo em um único lugar: identidade, acesso e licenças, em um simulador no estilo Keycloak.','Everything in one place: identity, access and licences, in a Keycloak-style simulator.')}</p>
@@ -1007,6 +1029,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const alvo=document.getElementById('passo-'+b.dataset.more);alvo.focus({preventScroll:true});alvo.scrollIntoView({behavior:smooth,block:'start'});});
 // Inglês no sistema inteiro: as telas são montadas em português e traduzidas aqui, ao entrar na página.
 const EN={
+'Como funciona':'How it works',
+'Tela: Como funciona':'Screen: How it works',
+'A estrutura do sistema e os três caminhos: admissão, afastamento e desligamento.':'The system structure and the three paths: joiner, leave and termination.',
 'Identificação':'Identification',
 'Organização':'Organisation',
 'Conta no AD':'AD account',
@@ -1341,10 +1366,93 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.he
 for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>{if(!invited)idle=0});
 document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('[data-lang]')?.dataset.lang;if(!l||l===LANG)return;
  LANG=l;try{localStorage.setItem('portaria-lang',l)}catch(x){}document.documentElement.lang=l==='en'?'en':'pt-BR';sayAt=0;render()});
+// Diagrama da estrutura: blocos clicáveis e três caminhos passo a passo. Usado no menu e na entrada.
+let mFlow='admissao', mStep=0, mNode='', mTimer=null;
+const MNODES={
+ rh:['userplus','RH','HR',
+  'Registra quem entra, quem se afasta e quem sai.','Records who joins, who goes on leave and who leaves.',
+  'O RH usa o sistema próprio e altera a pessoa no AD, por integração ou por chamado.','HR uses its own system and changes the person in AD, by integration or by ticket.'],
+ ad:['server','Active Directory','Active Directory',
+  'Cadastro de usuários e grupos. É a origem de tudo: o objeto da pessoa conduz o ciclo de vida.','Directory of users and groups. Everything starts here: the person object drives the lifecycle.',
+  'Uma conta de serviço lê o AD. Outra, com delegação restrita, grava só os grupos e o bloqueio da conta.','One service account reads AD. Another, with narrow delegation, writes only groups and account disabling.'],
+ portaria:['sync','Portaria','Portaria',
+  'Compara o AD com o que já conhece, monta um plano e nada muda antes de alguém aplicar.','Compares AD with what it already knows, builds a plan, and nothing changes until someone applies it.',
+  'É a parte que ainda precisa ser construída no servidor. Aqui ela roda só no navegador.','This is the part still to be built on a server. Here it runs only in the browser.'],
+ aprov:['check','Aprovação','Approval',
+  'Concessões e remoções esperam uma segunda pessoa. Quem pede não aprova.','Grants and removals wait for a second person. Whoever asks cannot approve.',
+  'O aprovador é o gestor da área, com o número do chamado registrado.','The approver is the area manager, with the ticket number on record.'],
+ kc:['shield','Keycloak','Keycloak',
+  'Login único: confere senha e segundo fator e informa o papel da pessoa aos sistemas.','Single sign-on: checks password and second factor and tells systems the person\'s role.',
+  'O Keycloak consulta o AD por LDAPS, em modo somente leitura. Conta desabilitada não entra.','Keycloak queries AD over LDAPS, read only. A disabled account cannot sign in.'],
+ apps:['app','Aplicações','Applications',
+  'Prontuário, folha e demais sistemas confiam no login do Keycloak.','Medical records, payroll and other systems trust the Keycloak login.',
+  'Cada sistema é ligado por OIDC ou SAML.','Each system is connected through OIDC or SAML.'],
+ lic:['key','Licenças','Licences',
+  'Entram conforme o perfil da área e voltam ao estoque depois do desligamento.','Assigned by area profile and returned to stock after termination.',
+  'No Microsoft 365, a licença pode vir de um grupo do AD sincronizado (licenciamento por grupo).','In Microsoft 365, the licence can come from a synced AD group (group-based licensing).'],
+ audit:['list','Auditoria','Audit',
+  'Guarda quem fez o quê, quando e com qual chamado.','Keeps who did what, when and under which ticket.',
+  'Os registros seguem para o SIEM da equipe de segurança.','Records are forwarded to the security team\'s SIEM.']};
+const MFLOWS={
+ admissao:['Admissão','New joiner',[
+  [['rh','ad'],'O RH registra a pessoa e a conta nasce no AD.','HR registers the person and the account is created in AD.'],
+  [['ad','portaria'],'A Portaria encontra o usuário novo e monta o plano: grupos, papel e licença da área.','Portaria finds the new user and builds the plan: groups, role and licence for the area.'],
+  [['portaria','aprov'],'O analista envia o plano e outra pessoa aprova.','The analyst sends the plan and another person approves it.'],
+  [['aprov','kc','lic'],'Com a aprovação, o papel e a licença passam a valer.','Once approved, the role and licence take effect.'],
+  [['kc','apps','audit'],'A pessoa entra nos sistemas com um login só, e tudo fica registrado.','The person signs in to the systems with a single login, and everything is recorded.']]],
+ afastamento:['Afastamento','Leave',[
+  [['rh','ad'],'O RH move a pessoa para Afastados no AD.','HR moves the person to the Leave OU in AD.'],
+  [['ad','portaria'],'A Portaria identifica o afastamento na sincronização.','Portaria detects the leave on sync.'],
+  [['portaria','kc'],'O analista aplica o bloqueio na hora: a conta é desabilitada.','The analyst applies the block immediately: the account is disabled.'],
+  [['lic','audit'],'Grupos e licença são mantidos. Afastamento nunca tira licença.','Groups and licence are kept. Leave never removes a licence.']]],
+ desligamento:['Desligamento','Termination',[
+  [['rh','ad'],'O RH move a pessoa para Desligados no AD.','HR moves the person to the Terminated OU in AD.'],
+  [['ad','portaria'],'A Portaria identifica o desligamento na sincronização.','Portaria detects the termination on sync.'],
+  [['portaria','kc','apps'],'Bloqueio na hora: conta desabilitada e sessões encerradas.','Immediate block: account disabled and sessions ended.'],
+  [['portaria','aprov'],'Depois de {d} dias, a limpeza de grupos e licença vai para aprovação.','After {d} days, the clean-up of groups and licence goes to approval.'],
+  [['aprov','lic','audit'],'Aprovada a limpeza, a licença volta ao estoque e fica o registro.','Once the clean-up is approved, the licence returns to stock and the record remains.']]]};
+const mDias=t=>t.replace('{d}',()=>st.config.retentionDays);
+function mapaHTML(){
+ const passos=MFLOWS[mFlow][2], p=passos[mStep], n=mNode&&MNODES[mNode];
+ const node=id=>{const[ic,pt,en]=MNODES[id];return `<button type="button" class="mn mn-${id}${p[0].includes(id)?' on':''}" data-mn="${id}" aria-pressed="${mNode===id}">${ico(ic)}<span>${tr(pt,en)}</span></button>`};
+ const seta=(a,b)=>`<i class="ms${p[0].includes(a)&&p[0].includes(b)?' on':''}" aria-hidden="true"></i>`;
+ return `<div class="mflows" role="group" aria-label="${tr('Caminho','Path')}">${Object.entries(MFLOWS).map(([k,v])=>`<button type="button" data-mf="${k}" aria-pressed="${k===mFlow}">${tr(v[0],v[1])}</button>`).join('')}</div>
+ <div class="mpasso" aria-live="polite"><b>${tr('Passo','Step')} ${mStep+1} ${tr('de','of')} ${passos.length}</b><p>${mDias(tr(p[1],p[2]))}</p></div>
+ <div class="mctl"><button type="button" data-ms="-1" ${mStep?'':'disabled'}>${tr('Anterior','Back')}</button><button type="button" data-ms="play">${mTimer?tr('Pausar','Pause'):tr('Reproduzir','Play')}</button><button type="button" data-ms="1" ${mStep<passos.length-1?'':'disabled'}>${tr('Próximo','Next')}</button></div>
+ <div class="mgrid">${node('rh')}${seta('rh','ad')}${node('ad')}${seta('ad','portaria')}${node('portaria')}${seta('portaria','kc')}${node('kc')}${seta('kc','apps')}${node('apps')}</div>
+ <div class="mside">${node('aprov')}${node('lic')}${node('audit')}</div>
+ <div class="mdet">${n?`<h3>${tr(n[1],n[2])}</h3><p>${tr(n[3],n[4])}</p><p><b>${tr('Em um ambiente real:','In a real environment:')}</b> ${tr(n[5],n[6])}</p>`:`<p>${tr('Clique em um bloco para saber o que ele faz.','Click a block to see what it does.')}</p>`}</div>
+ <p class="mnota">${tr('Este é um simulador com dados fictícios. A ligação com um AD real é uma próxima fase.','This is a simulator with fictitious data. Connecting to a real AD is a future phase.')}</p>`;
+}
+const mapaBox=()=>`<div class="mapa">${mapaHTML()}</div>`;
+const mParar=()=>{clearInterval(mTimer);mTimer=null};
+function mDesenha(){
+ const a=document.activeElement, sel=a&&a.closest&&a.closest('.mapa')&&['mf','ms','mn'].map(k=>a.dataset[k]!==undefined?`[data-${k}="${a.dataset[k]}"]`:'').join('');
+ document.querySelectorAll('.mapa').forEach(el=>{el.innerHTML=mapaHTML();if(sel){const b=el.querySelector(sel);if(b&&!b.disabled)b.focus({preventScroll:true})}});
+}
+function mAbrir(){
+ let d=document.getElementById('mapad');
+ if(!d){d=document.createElement('dialog');d.id='mapad';document.body.appendChild(d);d.addEventListener('close',()=>{mParar();d.innerHTML=''})}
+ mFlow='admissao';mStep=0;mNode='';
+ d.setAttribute('aria-label',tr('Como funciona','How it works'));
+ d.innerHTML=`<div class="mtopo"><h2>${tr('Como funciona','How it works')}</h2><button type="button" data-mx>${tr('Fechar','Close')}</button></div>${mapaBox()}`;
+ d.showModal();
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mf],[data-ms],[data-mn],[data-mx],[data-mapa]');if(!b)return;
+ if(b.dataset.mapa!==undefined)return mAbrir();
+ if(b.dataset.mx!==undefined)return document.getElementById('mapad').close();
+ if(b.dataset.mn!==undefined){mNode=mNode===b.dataset.mn?'':b.dataset.mn;return mDesenha()}
+ if(b.dataset.mf!==undefined){mParar();mFlow=b.dataset.mf;mStep=0;return mDesenha()}
+ const total=MFLOWS[mFlow][2].length;
+ if(b.dataset.ms==='play'){
+  if(mTimer)mParar();
+  else{if(mStep===total-1)mStep=0;mTimer=setInterval(()=>{if(!document.querySelector('.mapa'))return mParar();mStep++;if(mStep>=MFLOWS[mFlow][2].length-1){mStep=MFLOWS[mFlow][2].length-1;mParar()}mDesenha()},3000)}
+ }else{mParar();mStep=Math.max(0,Math.min(total-1,mStep+Number(b.dataset.ms)))}
+ mDesenha()});
 'use strict';
-const VERSION='0.10.1', KEY='portaria-v8';
+const VERSION='0.11.0', KEY='portaria-v8';
 const assinatura=()=>`v${VERSION} · ${tr('Desenvolvido por','Developed by')} William Santos (KaLeK)`;
-const P={userx:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M16 8l5 5 M21 8l-5 5',report:'M6 3h9l4 4v14H6z M15 3v4h4 M9 17v-4 M12.5 17v-7 M16 17v-2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',home:'M3 11l9-8 9 8 M5 10v10h14V10',headset:'M4 14v-2a8 8 0 0116 0v2 M4 14h3v5H5a1 1 0 01-1-1z M20 14h-3v5h2a1 1 0 001-1z M17 19c0 1.5-2 2-4 2',
+const P={flow:'M3 3h6v6H3z M15 15h6v6h-6z M9 6h9v9 M6 9v9h9',userx:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M16 8l5 5 M21 8l-5 5',report:'M6 3h9l4 4v14H6z M15 3v4h4 M9 17v-4 M12.5 17v-7 M16 17v-2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',home:'M3 11l9-8 9 8 M5 10v10h14V10',headset:'M4 14v-2a8 8 0 0116 0v2 M4 14h3v5H5a1 1 0 01-1-1z M20 14h-3v5h2a1 1 0 001-1z M17 19c0 1.5-2 2-4 2',
 users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7z M2.5 20a6.5 6.5 0 0113 0 M16 4.5a3.5 3.5 0 010 7 M18 14a6 6 0 013.5 6',alert:'M12 3l10 18H2z M12 10v5 M12 18h.01',inbox:'M4 4h16v16H4z M4 14h4l2 3h4l2-3h4',userplus:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M19 8v6 M16 11h6',
 sync:'M20 7a8 8 0 00-14-1L4 9 M4 4v5h5 M4 17a8 8 0 0014 1l2-3 M20 20v-5h-5',key:'M14 10a5 5 0 10-4.6 3L3 19.5V21h4v-2h2v-2h2l1.5-1.5 M16 7h.01',grid:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',list:'M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01',
 help:'M12 21a9 9 0 100-18 9 9 0 000 18z M9.5 9.5a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4 M12 17h.01',out:'M15 4h4v16h-4 M10 8l-4 4 4 4 M6 12h10',check:'M5 12l5 5 9-10',x:'M6 6l12 12 M18 6L6 18',down:'M12 4v11 M7 11l5 5 5-5 M5 20h14',copy:'M9 9h11v11H9z M5 15H4V4h11v1'};
@@ -1358,7 +1466,7 @@ const USERS=[
  {email:'iam@hospitalexemplo.example',name:'Igor IAM',role:'iam',title:'Analista de IAM',desc:'Ciclo de vida, sincronização e licenças',icon:'key'},
  {email:'gestor@hospitalexemplo.example',name:'Gisele Gestora',role:'aprovador',area:'Enfermagem',title:'Aprovadora da Enfermagem',desc:'Aprova pedidos da própria área',icon:'check'},
  {email:'auditoria@hospitalexemplo.example',name:'Otávio Auditor',role:'auditor',title:'Auditor',desc:'Somente leitura e exportação',icon:'list'}];
-const MENU=[['Geral',[['visao','home','Visão geral'],['atendimento','headset','Atendimento',a=>a.role!=='aprovador']]],
+const MENU=[['Geral',[['visao','home','Visão geral'],['estrutura','flow','Como funciona'],['atendimento','headset','Atendimento',a=>a.role!=='aprovador']]],
  ['Identidades',[['pessoas','users','Pessoas'],['atencao','alert','Pontos de atenção'],['admissao','userplus','Nova admissão (RH)',a=>IAM.can(a,'rh')],['desligamento','userx','Desligamento (RH)',a=>IAM.can(a,'rh')],['sync','sync','Sincronizar',a=>IAM.can(a,'sync')]]],
  ['Acessos',[['solicitacoes','inbox','Solicitações'],['licencas','key','Licenças'],['perfis','grid','Perfis (RBAC)']]],
  ['Governança',[['relatorios','report','Relatórios',a=>a.role!=='n1'],['auditoria','list','Auditoria',a=>a.role!=='n1'&&a.role!=='aprovador'],['ajuda','help','Sobre o sistema']]]];
@@ -1456,6 +1564,7 @@ function ficha(){
 
 const VIEWS={
 desligamento(){return dlView()},
+estrutura(){return head('Como funciona','A estrutura do sistema e os três caminhos: admissão, afastamento e desligamento.')+`<div class="card">${mapaBox()}</div>`},
 relatorios(){return relView()},
 visao(){const ids=Object.values(st.identities),n=s=>ids.filter(i=>i.status===s).length,att=IAM.attention(st),plan=IAM.planSync(st),by={};att.forEach(a=>by[a.kind]=(by[a.kind]||0)+1);
  return head('Visão geral',`Hospital Exemplo (fictício) · dia simulado ${st.day}`)+`<div class="cards big">${[['Ativos',n('ativo')],['Afastados',n('afastado')],['Desligados',n('desligado')],['Sessões abertas',ids.reduce((a,i)=>a+i.sessions,0)],['Ações a sincronizar',plan.actions.length],['Pedidos pendentes',st.requests.filter(r=>r.status==='pendente').length]].map(c=>`<div class="card">${c[0]}<strong class="n">${c[1]}</strong></div>`).join('')}</div>

@@ -1,5 +1,8 @@
 // Inglês no sistema inteiro: as telas são montadas em português e traduzidas aqui, ao entrar na página.
 const EN={
+'Como funciona':'How it works',
+'Tela: Como funciona':'Screen: How it works',
+'A estrutura do sistema e os três caminhos: admissão, afastamento e desligamento.':'The system structure and the three paths: joiner, leave and termination.',
 'Identificação':'Identification',
 'Organização':'Organisation',
 'Conta no AD':'AD account',
