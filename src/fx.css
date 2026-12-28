@@ -200,3 +200,15 @@ nav .assina{padding:0 10px}
 .ms{width:3px;height:18px;justify-self:center;margin:2px 0}.ms::after{right:-4px;top:auto;bottom:-1px;border-width:7px 5px 0 5px;border-color:var(--ln) transparent transparent}.ms.on::after{border-color:var(--ac) transparent transparent}
 .mside{grid-template-columns:minmax(0,1fr)}.mside .mn{flex-direction:row;justify-content:flex-start;padding:11px 14px}.mpasso{min-height:110px}}
 @media(prefers-reduced-motion:reduce){.mn{transition:none}}
+
+/* 0.11.1: menu fundido com a pagina, sem barra de rolagem visivel */
+.app nav{background:transparent;border-right:0;box-shadow:none;scrollbar-width:none}
+.app nav::-webkit-scrollbar{display:none}
+.app nav::after{content:"";display:block;position:sticky;bottom:-14px;height:42px;margin:0 -9px -14px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+/* 0.11.2: barra fina e suave, sempre visivel, reforca com o mouse no menu */
+.app nav{scrollbar-width:auto}
+.app nav::-webkit-scrollbar{display:block;width:5px}
+.app nav::-webkit-scrollbar-track,.app nav::-webkit-scrollbar-thumb{background:transparent}
+.app nav::-webkit-scrollbar-thumb{border-radius:9px;background:color-mix(in srgb,var(--ac) 22%,transparent)}
+.app nav:hover::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ac) 45%,transparent)}
+@supports not selector(::-webkit-scrollbar){.app nav{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ac) 22%,transparent) transparent}.app nav:hover{scrollbar-color:color-mix(in srgb,var(--ac) 45%,transparent) transparent}}

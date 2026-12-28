@@ -7,7 +7,7 @@
 <p align="center"><b>Identidade, acesso e licenças em uma única portaria: Keycloak + Active Directory.</b></p>
 
 <p align="center">
-<img alt="version" src="https://img.shields.io/badge/version-0.11.0-c4572f">
+<img alt="version" src="https://img.shields.io/badge/version-0.11.2-c4572f">
 <img alt="license" src="https://img.shields.io/badge/license-MIT-2e7d32">
 <img alt="tests" src="https://img.shields.io/badge/tests-27%20passing-2e7d32">
 <img alt="dependencies" src="https://img.shields.io/badge/dependencies-none-555">
@@ -52,13 +52,15 @@ Desligou no AD? O acesso é cortado. O RH altera a pessoa no diretório, o siste
 
 ## Como usar
 
-O jeito mais fácil é o [link do sistema](https://intuneoverseer.github.io/portaria-iam/). Também dá para baixar o arquivo `dist/portaria-iam-v0.11.0.html` e abrir no navegador, sem instalar nada. A entrada é em modo demonstração: escolha um perfil, sem senha.
+O jeito mais fácil é o [link do sistema](https://intuneoverseer.github.io/portaria-iam/). Também dá para baixar o arquivo `dist/portaria-iam-v0.11.2.html` e abrir no navegador, sem instalar nada. A entrada é em modo demonstração: escolha um perfil, sem senha.
+
+**Novo na 0.11.2:** o menu lateral agora se funde com a página, com uma barra de rolagem fina e suave na cor do tema.
 
 **Novo na 0.11.0:** a tela **Como funciona** (no menu e no topo da entrada) mostra a estrutura do sistema em um diagrama clicável, com os caminhos de admissão, afastamento e desligamento.
 
 ```bash
 node --test test/*.test.js   # testes (Node 20+)
-node build.js                # gera dist/portaria-iam-v0.11.0.html
+node build.js                # gera dist/portaria-iam-v0.11.2.html
 ```
 
 ## Para um ambiente real
