@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='0.11.2', KEY='portaria-v8';
+const VERSION='0.11.3', KEY='portaria-v8';
 const assinatura=()=>`v${VERSION} · ${tr('Desenvolvido por','Developed by')} William Santos (KaLeK)`;
 const P={flow:'M3 3h6v6H3z M15 15h6v6h-6z M9 6h9v9 M6 9v9h9',userx:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M16 8l5 5 M21 8l-5 5',report:'M6 3h9l4 4v14H6z M15 3v4h4 M9 17v-4 M12.5 17v-7 M16 17v-2',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',home:'M3 11l9-8 9 8 M5 10v10h14V10',headset:'M4 14v-2a8 8 0 0116 0v2 M4 14h3v5H5a1 1 0 01-1-1z M20 14h-3v5h2a1 1 0 001-1z M17 19c0 1.5-2 2-4 2',
 users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7z M2.5 20a6.5 6.5 0 0113 0 M16 4.5a3.5 3.5 0 010 7 M18 14a6 6 0 013.5 6',alert:'M12 3l10 18H2z M12 10v5 M12 18h.01',inbox:'M4 4h16v16H4z M4 14h4l2 3h4l2-3h4',userplus:'M10 11a4 4 0 100-8 4 4 0 000 8z M3 21a7 7 0 0114 0 M19 8v6 M16 11h6',

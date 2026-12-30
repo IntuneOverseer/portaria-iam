@@ -7,7 +7,7 @@
 <p align="center"><b>Identity, access and licences at one front desk: Keycloak + Active Directory.</b></p>
 
 <p align="center">
-<img alt="version" src="https://img.shields.io/badge/version-0.11.2-c4572f">
+<img alt="version" src="https://img.shields.io/badge/version-0.11.3-c4572f">
 <img alt="license" src="https://img.shields.io/badge/license-MIT-2e7d32">
 <img alt="tests" src="https://img.shields.io/badge/tests-27%20passing-2e7d32">
 <img alt="dependencies" src="https://img.shields.io/badge/dependencies-none-555">
@@ -52,7 +52,11 @@ Terminated in AD? Access is cut off. HR changes the person in the directory, the
 
 ## How to use
 
-The easiest way is the [live link](https://intuneoverseer.github.io/portaria-iam/). You can also download `dist/portaria-iam-v0.11.2.html` and open it in a browser, with nothing to install. Sign-in is demo mode: pick a profile, no password. Click **EN** at the top for English.
+The easiest way is the [live link](https://intuneoverseer.github.io/portaria-iam/). You can also download `dist/portaria-iam-v0.11.3.html` and open it in a browser, with nothing to install. Sign-in is demo mode: pick a profile, no password. Click **EN** at the top for English.
+
+**New in 0.11.3:** the page scrollbar now follows the theme, matching the menu.
+
+![Scrollbars in the system theme](docs/img/barras-v0.11.3.png)
 
 **New in 0.11.2:** the side menu now blends into the page, with a thin, soft scrollbar in the theme colour.
 
@@ -60,7 +64,7 @@ The easiest way is the [live link](https://intuneoverseer.github.io/portaria-iam
 
 ```bash
 node --test test/*.test.js   # tests (Node 20+)
-node build.js                # builds dist/portaria-iam-v0.11.2.html
+node build.js                # builds dist/portaria-iam-v0.11.3.html
 ```
 
 ## Towards a real environment
